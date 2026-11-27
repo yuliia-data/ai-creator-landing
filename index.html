@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com/gtag/js?id=G-37FZ5H1RZT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-37FZ5H1RZT');
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creator Lab</title>
@@ -1862,6 +1872,34 @@
 </div>
 
 <script src="script.js?v=targeted-loading"></script>
+
+<script>
+  document.addEventListener('click', function(event) {
+    const target = event.target.closest('a, button');
+    if (!target) return;
+
+    const text = target.innerText.trim();
+    const href = target.getAttribute('href') || '';
+
+    if (text.includes('Забронювати місце')) {
+      gtag('event', 'click_book_spot', { button_text: text });
+    }
+
+    if (text.includes('Обрати')) {
+      gtag('event', 'select_tariff', { tariff_name: text });
+    }
+
+    if (href.includes('t.me') || text.includes('Telegram')) {
+      gtag('event', 'click_telegram', { button_location: text });
+    }
+
+    if (text.includes('Переглянути теми')) {
+      gtag('event', 'view_module_details', {
+        module_card: target.closest('div')?.querySelector('h3')?.innerText || 'Module'
+      });
+    }
+  });
+</script>
 
 </body>
 </html>
